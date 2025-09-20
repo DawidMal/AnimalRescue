@@ -1,0 +1,100 @@
+﻿@model List<Animal>
+
+@{
+    ViewData["Title"] = "Pets";
+}
+<link rel="stylesheet" href="~/css/StyleSheet.css" />
+
+<h1>Agents</h1>
+<form method="get" action="@Url.Action("SearchPets")">
+    <!-- Filter Dropdowns -->
+    <div class="row">
+        <div class="col-md-4">
+            <label for="animalTypeDropdown">Animal Type:</label>
+            <select id="animalTypeDropdown" name="animalType" class="form-control">
+                <option value="">All</option>
+                <!-- Populate with distinct animal types from the Model -->
+                @foreach (var animalType in Model.Select(p => p.AnimalType).Distinct())
+                {
+                    <option value="@animalType">@animalType</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="animalLocationDropdown">Location:</label>
+            <select id="animalLocationDropdown" name="animalLocation" class="form-control">
+                <option value="">All</option>
+                <!-- Populate with distinct animal locations from the Model -->
+                @foreach (var location in Model.Select(p => p.AnimalLocation).Distinct())
+                {
+                    <option value="@location">@location</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label for="animalBreedDropdown">Breed:</label>
+            <select id="animalBreedDropdown" name="animalBreed" class="form-control">
+                <option value="">All</option>
+                <!-- Populate with distinct animal breeds from the Model -->
+                @foreach (var breed in Model.Select(p => p.AnimalBreed).Distinct())
+                {
+                    <option value="@breed">@breed</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <!-- Submit Button -->
+    <br />
+    
+
+    <div class="col-md-12 text-center">
+        <button type="submit" class="btn btn-primary">Filter</button>        <button type="submit" class="btn btn-primary">Clear</button>
+    </div>
+       
+    <br />
+    <br />
+</form>
+<div class="container">
+    <div class="row">
+        @foreach (var pet in Model)
+        {
+            <div class="col-md-6 mb-3">
+                <div class="pet-container">
+                    <img src="/css/animal-images/@pet.AnimalImage" alt="Animal Image" width="200" height="200" />
+                    <div class="mt-3">
+                        <h3>@pet.AnimalName</h3>
+                        <p>Location: @pet.AnimalLocation</p>
+                        <p>Type: @pet.AnimalType</p>
+                        <p>Breed: @pet.AnimalBreed</p>
+                        <p>Weight: @pet.AnimalWeight KG</p>
+                        <p>Age: @pet.AnimalAge</p>
+                        <p>
+                            @if (pet.AnimalAdoptionStatus.Substring(0, 1) == "A")
+                            {
+                                <a href="@Url.Action("Adopt", "Home", new { id = pet.AnimalID })" class="btn btn-success">Adopt</a>
+                            }
+                            else
+                            {
+                                <span class="text-danger">Found a home</span>
+                            }
+                        </p>
+                        <p>Pet Story: @pet.AnimalStory</p>
+                        <p>Posted by @pet.Poster.PosterName</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <br />
+    <br />
+    <br />
+</div>
+<script>
+    document.getElementById("clearFilters").addEventListener("click", function () {
+        // Clear dropdown selections by setting their values to an empty string
+        document.getElementById("AnimalType").value = "";
+        document.getElementById("AnimalLocation").value = "";
+        document.getElementById("AnimalBreed").value = "";
+    });
+</script>

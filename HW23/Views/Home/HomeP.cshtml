@@ -1,0 +1,43 @@
+﻿
+@model List<AdoptionRecord>
+@{
+    ViewData["Title"] = "Home";
+}
+<link rel="stylesheet" href="~/css/StyleSheet.css" />
+<div class="centered">
+    <img src="~/css/animal-images/ThankYouOWCA.png" alt="Centered Image" width="550" height="650">
+</div>
+<div class="adoption-count">
+    <h2>  Total Adoptions: @Model.Count</h2>
+</div>
+<div class="table-container">
+    <table class="table">
+        <tbody>
+            Total Adoptions: @Model.Count
+            @foreach (var adoptionRecord in Model)
+            {
+                <tr>
+                    <td>@adoptionRecord.Animal.AnimalName was adopted by @adoptionRecord.Adopter.AdopterFull</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="story-box">
+    <div class="story-content">
+        <h2>O.W.C.A Story</h2>
+        <p>
+            The Organization Without a Cool Acronym (O.W.C.A.), is a government agency  whose mission 
+            is to be to stop mad scientists from carrying out their diabolical plans. This website will allow you to adopt your 
+            own animal agent . Doing so you will help stop EVIL !!
+        </p>
+        <div class="text-center">
+            <a href="@Url.Action("Pets", "Home")" class="btn btn-primary">View Agents</a>
+        </div>
+    </div>
+</div>
+<br /> 
+<br />
+<br />
+<br />

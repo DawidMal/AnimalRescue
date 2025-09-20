@@ -1,0 +1,55 @@
+﻿@model List<HW23.Models.Animal>
+
+@{
+    ViewData["Title"] = "Display Animals";
+}
+
+<h1>Display Animals</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Animal Name</th>
+            <th>Animal Type</th>
+            <th>Animal Location</th>
+            <th>Animal Breed</th>
+            <th>Animal Age</th>
+            <th>Animal Weight</th>
+            <th>Animal Adoption Status</th>
+            <th>Animal Gender</th>
+            <th>Poster Name</th>
+    
+            <th>Image</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var animal in Model)
+        {
+            <tr>
+                <td>@animal.AnimalName</td>
+                <td>@animal.AnimalType</td>
+                <td>@animal.AnimalLocation</td>
+                <td>@animal.AnimalBreed</td>
+                <td>@animal.AnimalAge</td>
+                <td>@animal.AnimalWeight</td>
+                <td>@animal.AnimalAdoptionStatus</td>
+                <td>@animal.AnimalGender</td>
+                <td>@animal.Poster.PosterName</td> <!-- If related poster information is included -->
+<td>
+                    @if (!string.IsNullOrEmpty(animal.AnimalImage))
+                    {
+                     <p>  @animal.AnimalImage</p> 
+                    }
+                    else
+                    {
+                       <p>No image</p>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

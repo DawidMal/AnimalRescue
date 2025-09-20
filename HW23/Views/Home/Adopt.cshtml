@@ -1,0 +1,122 @@
+﻿
+
+@model Animal
+
+@{
+    ViewData["Title"] = "Adopt";
+}
+
+<h1>Adopt a Agent</h1>
+<link rel="stylesheet" href="~/css/StyleSheet.css" />
+<div class="adoptme">
+    <h3>Agent Details:</h3>
+    <img src="/css/animal-images/@Model.AnimalImage" alt="Animal Image" width="200" height="200" />
+    <dl class="row">
+       
+
+        <dt class="col-sm-2">Animal Name:</dt>
+        <dd class="col-sm-10">@Model.AnimalName</dd>
+
+        <dt class="col-sm-2">Animal Age:</dt>
+        <dd class="col-sm-10">@Model.AnimalAge</dd>
+
+        <dt class="col-sm-2">Animal Location:</dt>
+        <dd class="col-sm-10">@Model.AnimalLocation</dd>
+
+        <dt class="col-sm-2">Animal Gender:</dt>
+        @if (@Model.AnimalGender=="Male")
+        {
+            <dd class="col-sm-10">
+                @Model.AnimalGender  ♂
+            </dd>
+        }
+        else
+        {
+            <dd class="col-sm-10">
+                @Model.AnimalGender  ♀
+            </dd>
+        }
+
+
+        <dt class="col-sm-2">Animal Story:</dt>
+        <dd class="col-sm-10">@Model.AnimalStory</dd>
+
+        <dt class="col-sm-2">Animal Type:</dt>
+        <dd class="col-sm-10">@Model.AnimalType</dd>
+
+        <dt class="col-sm-2">Animal Breed:</dt>
+        <dd class="col-sm-10">@Model.AnimalBreed</dd>
+
+        <dt class="col-sm-2">Adoption Status:</dt>
+        <dd class="col-sm-10">
+            @if (Model.AnimalAdoptionStatus.Substring(0, 1) == "A")
+            {
+                <span class="text-success">Available</span>
+            }
+            else
+            {
+                <span class="text-danger">Found a home</span>
+            }
+        </dd>
+    </dl>
+
+
+<div>
+   
+    
+    <div>
+        <h3>Personal Information:</h3>
+        <form asp-action="SubmitAdoption">
+            <div class="form-group">
+                <label for="AdopterId">Adopter Name:</label>
+                <select id="AdopterId" name="AdopterId" class="form-control">
+                    <option value="">Select Adopter</option>
+                    @foreach (var item in ViewBag.AdopterNames)
+                    {
+                        <option value="@item.Value">@item.Text</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="AdopterPhone">Adopter Phone:</label>
+                <select id="AdopterPhone" name="AdopterPhone" class="form-control">
+                    <option value="">Select Adopter First</option>
+                </select>
+            </div>
+            <input type="hidden" id="AnimalId" name="AnimalId" value="@Model.AnimalID" />
+            <button type="submit" class="btn btn-primary">Adopt</button>
+         
+        </form>
+    </div>
+</div>
+</div>
+<script>
+    document.getElementById("AdopterId").addEventListener("change", function () {
+        var selectedAdopterId = this.value;
+
+        if (selectedAdopterId) {
+            // Send an AJAX request to fetch the adopter's phone number
+            $.ajax({
+                url: '/Home/GetAdopterPhone',
+                method: 'GET',
+                data: { id: selectedAdopterId },
+                success: function (data) {
+                    // Populate the Adopter Phone dropdown with the fetched phone number
+                    var adopterPhoneDropdown = document.getElementById("AdopterPhone");
+                    adopterPhoneDropdown.innerHTML = "";
+                    var option = document.createElement("option");
+                    option.value = data;
+                    option.text = data;
+                    adopterPhoneDropdown.appendChild(option);
+                },
+                error: function () {
+                    // Handle errors if necessary
+                }
+            });
+        } else {
+            // Clear the Adopter Phone dropdown if no name is selected
+            var adopterPhoneDropdown = document.getElementById("AdopterPhone");
+            adopterPhoneDropdown.innerHTML = '<option value="">Select Adopter First</option>';
+        }
+    });
+</script>

@@ -1,0 +1,141 @@
+﻿@model AnimalModel
+
+<h2>Add Animal</h2>
+<div class="adoptme">
+@using (Html.BeginForm("Post", "Home", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalName)
+        @Html.TextBoxFor(model => model.AnimalName, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AnimalName)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalAge)
+        @Html.TextBoxFor(model => model.AnimalAge, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AnimalAge)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalWeight)
+        @Html.TextBoxFor(model => model.AnimalWeight, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AnimalWeight)
+    </div>
+   @*  @Html.HiddenFor(model => model.AnimalAdoptionStatus, new { Value = "Available" }) *@
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalStory, "Animal Story")
+        @Html.TextAreaFor(model => model.AnimalStory, new { @class = "form-control" })
+    </div>
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalType)
+        @Html.DropDownListFor(model => model.AnimalType, (SelectList)ViewBag.PetTypes, "Select Pet Type", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AnimalType)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalBreed)
+        @Html.DropDownListFor(model => model.AnimalBreed, (SelectList)ViewBag.Breeds, "Select Breed", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AnimalBreed)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalGender)
+        @Html.DropDownListFor(model => model.AnimalGender, (SelectList)ViewBag.Genders, "Select Gender", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AnimalGender)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AnimalLocation)
+        @Html.DropDownListFor(model => model.AnimalLocation, (SelectList)ViewBag.Locations, "Select Location", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.AnimalLocation)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.PosterName)
+        @Html.DropDownListFor(model => model.PosterName, new SelectList((List<SelectListItem>)ViewBag.PosterNames, "Value", "Text"), "Select Poster Name", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.PosterName)
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.PosterPhone)
+        @Html.DropDownListFor(model => model.PosterPhone, new SelectList((List<SelectListItem>)ViewBag.PosterPhones, "Value", "Text"), "Select Poster Phone", new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.PosterPhone)
+    </div>
+
+    <!-- Add file input for uploading an animal image -->
+    <div class="form-group">
+        @Html.Label("Animal Image")
+        <input type="file" name="AnimalImage" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <input type="submit" value="Add Animal" class="btn btn-primary" />
+    </div>
+    <br />
+       <br />
+    <br />
+    <div class="modal fade" id="detailsModal" tabindex="-1" role="dialog" aria-labelledby="detailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailsModalLabel">Captured Details</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <p><strong>Animal Name:</strong> <span id="animalName"></span></p>
+                    <p><strong>Animal Age:</strong> <span id="animalAge"></span></p>
+                    <p><strong>Animal Weight:</strong> <span id="animalWeight"></span></p>
+                    <p><strong>Animal Type:</strong> <span id="animalType"></span></p>
+                    <p><strong>Animal Breed:</strong> <span id="animalBreed"></span></p>
+                    <p><strong>Animal Gender:</strong> <span id="animalGender"></span></p>
+                    <p><strong>Animal Location:</strong> <span id="animalLocation"></span></p>
+                    <p><strong>Poster Name:</strong> <span id="posterName"></span></p>
+                    <p><strong>Poster Phone:</strong> <span id="posterPhone"></span></p>
+                    <!-- Add an img element to display the uploaded image -->
+                    <p><strong>Poster ID:</strong> <span id="posterId"></span></p>
+                    <p><strong>Image URL:</strong> <span id="animalImage"></span></p>
+                 
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="confirmSubmit">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $("#showDetails").click(function () {
+             
+                $("#animalName").text($("#AnimalName").val());
+                $("#animalAge").text($("#AnimalAge").val());
+                $("#animalWeight").text($("#AnimalWeight").val());
+                $("#animalType").text($("#AnimalType option:selected").text()); 
+                $("#animalBreed").text($("#AnimalBreed option:selected").text());
+                $("#animalGender").text($("#AnimalGender option:selected").text()); 
+                $("#animalLocation").text($("#AnimalLocation option:selected").text()); 
+                $("#posterName").text($("#PosterName option:selected").text()); 
+                $("#posterPhone").text($("#PosterPhone option:selected").text()); /
+                $("#imageUrl").text("URL_OF_THE_UPLOADED_IMAGE");
+               
+               
+                $("#posterId").text(selectedPosterId);
+                // Add more fields as needed
+
+                // Show the modal
+                $("#detailsModal").modal('show');
+            });
+
+            $("#confirmSubmit").click(function () {
+                // When the user confirms, submit the form
+                $("#submitForm").click();
+            });
+        });
+    </script>
+}
+</div>

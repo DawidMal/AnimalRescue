@@ -1,0 +1,120 @@
+﻿@model HW23.Models.DonationsViewModel
+
+<h1>Donation</h1>
+
+<link rel="stylesheet" href="~/css/StyleSheet.css" />
+
+
+<br />
+<br />
+<div class="adoptme">
+    <div>
+        <p><strong>We have currently raised: $@Model.CurrentAmount to stopping Evil , lets get to $@Model.EndAmount !!</strong> </p>
+        <br />
+        <div>
+         
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="SelectedAdopterName">Select Name:</label>
+        @Html.DropDownListFor(model => model.SelectedAdopterName, Model.AdopterNames, "Select Name", new { @class = "form-control", id = "AdopterId" })
+    </div>
+
+    <div class="form-group">
+        <label for="SelectedAdopterPhone">Select Phonenumber:</label>
+        <select id="AdopterPhone" name="SelectedAdopterPhone" class="form-control">
+            <option value="">Select Name First</option>
+        </select>
+    </div>
+    <form asp-action="Donate">
+        <div class="form-group">
+            <label for="donatedAmount">Enter Donation Amount:</label>
+            <input type="number" step="0.01" class="form-control" id="donatedAmount" name="donatedAmount">
+        </div>
+        <button type="submit" class="btn btn-primary">Donate</button>
+    </form>
+    <br />
+<div class="progress">
+        
+        @if (Model.EndAmount > 0)
+        {
+             var progressPercentage = (int)Math.Round((Model.CurrentAmount / Model.EndAmount) * 100);
+            <div class="progress-bar" role="progressbar" style="width: @progressPercentage%;" aria-valuenow="@progressPercentage" aria-valuemin="0" aria-valuemax="100">
+                @progressPercentage%
+        </div>
+       
+    }
+    else
+    {
+        <p>There is no ammount</p>
+    }
+</div>
+        <div class="image-container">
+            <img src="~/css/animal-images/Kick.webp" alt="Left Image" width="100" height="100">
+            <img src="~/css/animal-images/Doof.jpeg" alt="Right Image" width="100" height="170">
+        </div>
+        
+        
+        @if ((int)Math.Round((Model.CurrentAmount / Model.EndAmount) * 100) >= 100)
+    {
+        <div class="text-center mt-2">
+            <p>We Did It , We Raised @Model.CurrentAmount To Stopping Evil! Lets See How High It Can Go!</p>
+        </div>
+    }
+
+
+
+
+</div>
+
+<script>
+    document.getElementById("AdopterId").addEventListener("change", function () {
+        var selectedAdopterId = this.value;
+
+        if (selectedAdopterId) {
+            // Send an AJAX request to fetch the adopter's phone number
+            $.ajax({
+                url: '/Home/GetAdopterPhone',
+                method: 'GET',
+                data: { id: selectedAdopterId },
+                success: function (data) {
+                    // Populate the Adopter Phone dropdown with the fetched phone number
+                    var adopterPhoneDropdown = document.getElementById("AdopterPhone");
+                    adopterPhoneDropdown.innerHTML = "";
+                    var option = document.createElement("option");
+                    option.value = data;
+                    option.text = data;
+                    adopterPhoneDropdown.appendChild(option);
+                },
+                error: function () {
+                    // Handle errors if necessary
+                }
+            });
+        } else {
+            // Clear the Adopter Phone dropdown if no name is selected
+            var adopterPhoneDropdown = document.getElementById("AdopterPhone");
+            adopterPhoneDropdown.innerHTML = '<option value="">Select Adopter Name First</option>';
+        }
+    });
+</script>
+
+<!-- JavaScript to handle donation and update the progress bar -->
+<script>
+    $(document).ready(function () {
+        $('#donateButton').click(function () {
+            var donatedAmount = $('#donatedAmount').val();
+
+            // Make an AJAX request to update the donation amount
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("Donation")',
+                data: { donatedAmount: donatedAmount },
+                success: function (data) {
+                },
+                error: function () {
+                  
+                }
+            });
+        });
+    });
+</script>

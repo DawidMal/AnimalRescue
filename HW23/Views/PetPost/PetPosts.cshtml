@@ -1,0 +1,82 @@
+﻿@model HW23.Models.PetPostViewModel
+
+@{
+    ViewData["Title"] = "Post a Pet";
+}
+
+<h1>Post a Pet</h1>
+
+@* <form asp-action="PostPet" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Age">Age</label>
+        <input asp-for="Age" class="form-control" />
+        <span asp-validation-for="Age" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Weight">Weight</label>
+        <input asp-for="Weight" class="form-control" />
+        <span asp-validation-for="Weight" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Type">Type</label>
+        <select asp-for="Type" asp-items="Model.TypeList" class="form-control">
+            <option value="">Select Type</option>
+        </select>
+        <span asp-validation-for="Type" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Breed">Breed</label>
+        <select asp-for="Breed" asp-items="Model.BreedList" class="form-control">
+            <option value="">Select Breed</option>
+        </select>
+        <span asp-validation-for="Breed" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Gender">Gender</label>
+        <select asp-for="Gender" asp-items="Model.GenderList" class="form-control">
+            <option value="">Select Gender</option>
+        </select>
+        <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Location">Location</label>
+        <select asp-for="Location" asp-items="Model.LocationList" class="form-control">
+            <option value="">Select Location</option>
+        </select>
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+
+    <!-- Add more form fields as needed -->
+
+    <div class="form-group">
+        <label asp-for="AdopterId">Adopter Name</label>
+        <select asp-for="AdopterId" asp-items="Model.GenderList" class="form-control">
+            <option value="">Select Adopter</option>
+        </select>
+        <span asp-validation-for="AdopterId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AdopterCellphone">Adopter Phone</label>
+        <select asp-for="AdopterCellphone" class="form-control">
+            <option value="">Select Adopter First</option>
+        </select>
+        <span asp-validation-for="AdopterCellphone" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+ *@
